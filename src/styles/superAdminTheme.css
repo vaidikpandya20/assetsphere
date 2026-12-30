@@ -1,0 +1,145 @@
+/* ============================================================================
+ * AssetSphere Platform Control Center — Isolated Obsidian + Crimson Theme
+ * ----------------------------------------------------------------------------
+ * STRICTLY SCOPED under `.sa-theme` so the Organization Dashboard's warm ivory
+ * & botanical green theme (#F5F3E9 / #526B46 / #344832) is NEVER affected.
+ * ============================================================================ */
+
+.sa-theme {
+  --sa-bg: #111214;
+  --sa-sidebar: #171719;
+  --sa-header: #171719;
+  --sa-card: #202124;
+  --sa-surface: #27272b;
+  --sa-surface-hover: #2e2f34;
+  --sa-accent: #8f1d2c;
+  --sa-accent-hover: #b3263a;
+  --sa-accent-soft: rgba(143, 29, 44, 0.16);
+  --sa-accent-border: rgba(179, 38, 58, 0.38);
+  --sa-text: #f5f5f5;
+  --sa-muted: #a5a5aa;
+  --sa-dim: #76767d;
+  --sa-border: #343438;
+  --sa-border-subtle: #2b2b2f;
+  --sa-success: #36966b;
+  --sa-warning: #d69b42;
+  --sa-error: #d94b55;
+
+  background-color: var(--sa-bg);
+  color: var(--sa-text);
+  color-scheme: dark;
+}
+
+.sa-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@layer components {
+  .sa-card {
+    background-color: var(--sa-card);
+    border: 1px solid var(--sa-border);
+    border-radius: 1rem;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.65);
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .sa-card-hover:hover {
+    border-color: #46464c;
+  }
+
+  .sa-input {
+    width: 100%;
+    height: 2.4rem;
+    padding: 0 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--sa-text);
+    background-color: var(--sa-surface);
+    border: 1px solid var(--sa-border);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .sa-input::placeholder {
+    color: var(--sa-dim);
+  }
+
+  .sa-input:hover {
+    border-color: #494950;
+  }
+
+  .sa-input:focus {
+    outline: none;
+    border-color: var(--sa-accent-hover);
+    box-shadow: 0 0 0 3px rgba(179, 38, 58, 0.22);
+  }
+
+  .sa-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.75rem;
+    color: var(--sa-text);
+    background-color: #16171a;
+    border: 1px solid var(--sa-border);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .sa-textarea:focus {
+    outline: none;
+    border-color: var(--sa-accent-hover);
+    box-shadow: 0 0 0 3px rgba(179, 38, 58, 0.22);
+  }
+}
+
+.sa-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sa-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sa-scroll::-webkit-scrollbar-thumb {
+  background: rgba(165, 165, 170, 0.22);
+  border-radius: 9999px;
+}
+
+.sa-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 165, 170, 0.4);
+}
+
+/* ============================================================================
+ * Super Admin 3D Depth Utilities (Strictly Scoped to .sa-theme)
+ * Obsidian charcoal layers + subtle crimson edge lighting.
+ * ============================================================================ */
+.sa-theme .sa-3d-card {
+  background: linear-gradient(180deg, #242529 0%, #1d1e21 100%);
+  border: 1px solid #38383d;
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 30px -16px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(143, 29, 44, 0.04);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.sa-theme .sa-3d-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(179, 38, 58, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 36px -16px rgba(0, 0, 0, 0.85),
+    0 0 24px -10px rgba(179, 38, 58, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-theme .sa-3d-card,
+  .sa-theme .sa-3d-card:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}

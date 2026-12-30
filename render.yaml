@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: assetsphere-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: assetsphere
+      - key: INITIAL_SUPER_ADMIN_NAME
+        sync: false
+      - key: INITIAL_SUPER_ADMIN_ID
+        sync: false
+      - key: INITIAL_SUPER_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: INITIAL_SUPER_ADMIN_FORCE_CHANGE
+        value: "true"
