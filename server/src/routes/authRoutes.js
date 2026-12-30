@@ -189,7 +189,13 @@ router.post('/super-admin/login', loginLimiter, asyncHandler((req, res) => handl
 router.get(
   '/me',
   requireAuth,
-  asyncHandler(async (req, res) => res.json({ user: req.auth.user, portal: req.auth.portal }))
+  asyncHandler(async (req, res) =>
+    res.json({
+      user: req.auth.user,
+      portal: req.auth.portal,
+      csrfToken: req.cookies?.[env.CSRF_COOKIE_NAME] || null,
+    })
+  )
 );
 
 // POST /api/v1/auth/logout

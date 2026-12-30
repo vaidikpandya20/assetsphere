@@ -6,6 +6,11 @@
   "description": "AssetSphere — The Intelligent Organization Operations Platform (Frontend Foundation)",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npm --prefix server run dev",
+    "start:api": "npm --prefix server run start",
+    "db:setup": "npm --prefix server run db:setup",
+    "db:seed:demo": "npm --prefix server run db:seed:demo",
+    "db:clean:demo": "npm --prefix server run db:clean:demo",
     "build": "vite build",
     "preview": "vite preview"
   },

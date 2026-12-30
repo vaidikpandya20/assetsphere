@@ -130,7 +130,7 @@ export async function connectMongo() {
     }
     client = new MongoClient(env.MONGODB_URI, {
       maxPoolSize: 20,
-      serverSelectionTimeoutMS: 4000,
+      serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 30000,
       retryWrites: true,
     });

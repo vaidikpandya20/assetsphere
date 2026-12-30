@@ -30,7 +30,7 @@ export const env = {
 
   LOGIN_RATE_LIMIT_MAX: toNumber(process.env.LOGIN_RATE_LIMIT_MAX, 15),
   LOGIN_RATE_LIMIT_WINDOW_MIN: toNumber(process.env.LOGIN_RATE_LIMIT_WINDOW_MIN, 15),
-  API_RATE_LIMIT_MAX: toNumber(process.env.API_RATE_LIMIT_MAX, 300),
+  API_RATE_LIMIT_MAX: toNumber(process.env.API_RATE_LIMIT_MAX, 1000),
   API_RATE_LIMIT_WINDOW_MIN: toNumber(process.env.API_RATE_LIMIT_WINDOW_MIN, 15),
 
   BACKUP_DIR: path.resolve(

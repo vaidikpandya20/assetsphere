@@ -116,8 +116,11 @@ export function setSessionCookies(res, sessionToken, csrfToken, ttlHours) {
 }
 
 export function clearSessionCookies(res) {
-  res.clearCookie(env.SESSION_COOKIE_NAME, { path: '/' });
-  res.clearCookie(env.CSRF_COOKIE_NAME, { path: '/' });
+  const sameSite = env.COOKIE_SAME_SITE || 'lax';
+  const secure = sameSite === 'none' ? true : env.COOKIE_SECURE;
+  const opts = { path: '/', sameSite, secure };
+  res.clearCookie(env.SESSION_COOKIE_NAME, opts);
+  res.clearCookie(env.CSRF_COOKIE_NAME, opts);
 }
 
 export async function requireAuth(req, _res, next) {

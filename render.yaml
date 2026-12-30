@@ -6,8 +6,10 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: node src/server.js
-    healthCheckPath: /api/v1/health
+    healthCheckPath: /api/health/ready
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: PORT
@@ -32,3 +34,5 @@ services:
         sync: false
       - key: INITIAL_SUPER_ADMIN_FORCE_CHANGE
         value: "true"
+      - key: DEMO_ORG_PASSWORD
+        sync: false

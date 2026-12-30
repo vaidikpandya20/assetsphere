@@ -100,6 +100,9 @@ export async function loginSuperAdminWithBackend({ identifier, password, remembe
 
 export async function fetchCurrentBackendSession() {
   const data = await apiRequest('/auth/me');
+  if (data.csrfToken) {
+    setCsrfToken(data.csrfToken);
+  }
   return {
     user: {
       ...data.user,
